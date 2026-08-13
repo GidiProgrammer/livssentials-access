@@ -1,24 +1,233 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/lvs-button";
+import { ProductCard } from "@/components/product-card";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
+import { categories, img, products } from "@/lib/products";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Livssentials — Where fashion meets lifestyle" },
+      {
+        name: "description",
+        content:
+          "Contemporary African essentials from Accra. Woven cotton tops, wide-leg trousers and pre-loved basics, made in small runs.",
+      },
+      {
+        property: "og:title",
+        content: "Livssentials — Where fashion meets lifestyle",
+      },
+      {
+        property: "og:description",
+        content:
+          "Contemporary African essentials from Accra. Woven cotton tops, wide-leg trousers and pre-loved basics.",
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const featured = products.filter((p) => p.featured).slice(0, 3);
+  const arrivals = products.filter((p) => p.newArrival);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* Hero */}
+      <section className="relative h-[86vh] min-h-[560px] w-full overflow-hidden">
+        <img
+          src={img.modelHoodieSage}
+          alt="Livssentials essentials worn in Accra"
+          className="h-full w-full object-cover object-[center_20%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/25 to-ink/15" />
+        <div className="absolute inset-0 flex items-end">
+          <div className="mx-auto w-full max-w-[1400px] px-5 pb-16 md:px-10 md:pb-20">
+            <Reveal>
+              <p className="eyebrow text-cream/70">Accra, Ghana</p>
+              <h1 className="display mt-6 max-w-3xl text-[3.25rem] text-cream sm:text-7xl lg:text-8xl">
+                Where fashion meets lifestyle
+              </h1>
+              <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/75">
+                Timeless, minimal essentials cut for the everyday and made in
+                small runs.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <ButtonLink to="/shop" variant="light">
+                  Shop the collection
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Marquee statement */}
+      <section className="border-b border-border bg-secondary/50 py-4">
+        <p className="eyebrow text-center text-muted-foreground">
+          Limited runs · Woven cotton · Made in Accra
+        </p>
+      </section>
+
+      {/* Featured */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-24 md:px-10">
+        <SectionHeading
+          eyebrow="Featured"
+          title="The essentials"
+          copy="Three pieces that do most of the work — worn alone, worn as a set."
+          action={
+            <Link
+              to="/shop"
+              className="eyebrow inline-flex items-center gap-2 border-b border-ink pb-1"
+            >
+              View all <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </Link>
+          }
+        />
+        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-14 lg:grid-cols-3 lg:gap-x-8">
+          {featured.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 100}>
+              <ProductCard product={p} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial split */}
+      <section className="mx-auto mt-28 max-w-[1400px] px-5 md:px-10">
+        <Reveal className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
+          <div className="aspect-[4/5] overflow-hidden bg-secondary/60">
+            <img
+              src={img.ileShirtBrown}
+              alt="The Ilè Shirt in deep brown"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="eyebrow text-accent">Volume 01</p>
+            <h2 className="display mt-5 text-5xl sm:text-6xl">Ilè</h2>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Named for the Yoruba word for home. A woven cotton set cut wide
+              and finished simply — a shirt, a top and a trouser designed to be
+              worn together or apart, in heat and out of it.
+            </p>
+            <div className="mt-9">
+              <ButtonLink to="/collections" variant="outline">
+                Explore the collection
+              </ButtonLink>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Categories */}
+      <section className="mx-auto mt-28 max-w-[1400px] px-5 md:px-10">
+        <SectionHeading eyebrow="Browse" title="By category" />
+        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+          {categories.map((c, i) => (
+            <Reveal key={c.name} delay={i * 100}>
+              <Link to="/shop" className="group block">
+                <div className="relative aspect-[3/4] overflow-hidden bg-secondary/60">
+                  <img
+                    src={c.image}
+                    alt={c.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-ink/15 transition-opacity duration-500 group-hover:bg-ink/30" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h3 className="display text-3xl text-cream">{c.name}</h3>
+                    <p className="mt-1 text-[11px] tracking-[0.14em] text-cream/70">
+                      {c.blurb}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* New arrivals */}
+      <section className="mx-auto mt-28 max-w-[1400px] px-5 md:px-10">
+        <SectionHeading eyebrow="Just in" title="New arrivals" />
+        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-14 lg:grid-cols-3 lg:gap-x-8">
+          {arrivals.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 100}>
+              <ProductCard product={p} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Brand story */}
+      <section className="mt-28">
+        <Reveal className="relative overflow-hidden">
+          <img
+            src={img.teesFlatlay}
+            alt="Folded cotton tees in cream, sage and warm grey"
+            loading="lazy"
+            className="h-[58vh] min-h-[380px] w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-ink/45" />
+          <div className="absolute inset-0 flex items-center">
+            <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
+              <div className="max-w-xl">
+                <p className="eyebrow text-cream/60">Our story</p>
+                <h2 className="display mt-5 text-4xl text-cream sm:text-6xl">
+                  Rooted here, made for now
+                </h2>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/75">
+                  We make a small number of things properly — cloth chosen for
+                  how it ages, proportions worked out over months, prices set so
+                  the pieces get worn.
+                </p>
+                <div className="mt-9">
+                  <ButtonLink to="/about" variant="light">
+                    Read our story
+                  </ButtonLink>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Instagram */}
+      <section className="mx-auto mt-28 max-w-[1400px] px-5 md:px-10">
+        <SectionHeading
+          eyebrow="@livssentials.co"
+          title="From the feed"
+          align="center"
+        />
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            img.modelHoodieTan,
+            img.modelZipBlack,
+            img.modelHoodieBlueLight,
+            img.modelHoodieGrey,
+          ].map((src, i) => (
+            <Reveal key={src} delay={i * 80}>
+              <a
+                href="https://www.instagram.com/livssentials.co/"
+                target="_blank"
+                rel="noreferrer"
+                className="block aspect-square overflow-hidden bg-secondary/60"
+              >
+                <img
+                  src={src}
+                  alt="Livssentials on Instagram"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1200ms] hover:scale-105"
+                />
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
