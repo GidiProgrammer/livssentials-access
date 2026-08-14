@@ -42,7 +42,7 @@ function Home() {
         <img
           src={heroAsset.url}
           alt="Model wearing the Ilè shirt and wide-leg trousers in black against a terracotta wall"
-          className="h-full w-full object-cover object-[62%_center]"
+          className="h-full w-full object-cover object-[62%_18%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/25 to-transparent" />
         <div className="absolute inset-0 flex items-center">
