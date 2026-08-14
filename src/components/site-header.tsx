@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
+import logoAsset from "@/assets/logo.png.asset.json";
+
 
 const nav = [
   { to: "/shop", label: "Shop" },
@@ -63,12 +65,14 @@ export function SiteHeader() {
             <Menu className="h-5 w-5" strokeWidth={1.25} />
           </button>
 
-          <Link
-            to="/"
-            className="justify-self-center font-serif text-xl tracking-[0.18em] uppercase sm:text-2xl"
-          >
-            Livssentials
+          <Link to="/" className="justify-self-center" aria-label="Livssentials home">
+            <img
+              src={logoAsset.url}
+              alt="Livssentials.co — where fashion meets lifestyle"
+              className="h-7 w-auto sm:h-8"
+            />
           </Link>
+
 
           <div className="flex items-center justify-end gap-6">
             <span className="hidden text-[10px] uppercase tracking-[0.22em] text-muted-foreground lg:inline">

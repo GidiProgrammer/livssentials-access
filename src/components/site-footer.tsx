@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Instagram } from "lucide-react";
+import logoCreamAsset from "@/assets/logo-cream.png.asset.json";
+
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
@@ -11,9 +13,12 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-10">
         <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <p className="font-serif text-2xl uppercase tracking-[0.18em]">
-              Livssentials
-            </p>
+            <img
+              src={logoCreamAsset.url}
+              alt="Livssentials.co"
+              className="h-7 w-auto"
+            />
+
             <p className="mt-4 text-xs leading-relaxed text-cream/60">
               Where fashion meets lifestyle. Contemporary essentials made in
               small runs in Accra, Ghana.
