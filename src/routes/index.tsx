@@ -38,33 +38,53 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[86vh] min-h-[560px] w-full overflow-hidden">
+      <section className="relative h-svh min-h-[620px] w-full overflow-hidden">
         <img
-          src={img.modelHoodieSage}
-          alt="Livssentials essentials worn in Accra"
-          className="h-full w-full object-cover object-[center_20%]"
+          src={heroAsset.url}
+          alt="Model wearing the Ilè shirt and wide-leg trousers in black against a terracotta wall"
+          className="h-full w-full object-cover object-[62%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/25 to-ink/15" />
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-[1400px] px-5 pb-16 md:px-10 md:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/25 to-transparent" />
+        <div className="absolute inset-0 flex items-center">
+          <div className="mx-auto w-full max-w-[1500px] px-5 md:px-10">
             <Reveal>
-              <p className="eyebrow text-cream/70">Accra, Ghana</p>
-              <h1 className="display mt-6 max-w-3xl text-[3.25rem] text-cream sm:text-7xl lg:text-8xl">
-                Where fashion meets lifestyle
+              <h1 className="display max-w-2xl text-[3.5rem] uppercase leading-[0.95] tracking-[0.01em] text-cream sm:text-7xl lg:text-[6.5rem]">
+                Essentials,
+                <br />
+                Refined.
               </h1>
-              <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/75">
-                Timeless, minimal essentials cut for the everyday and made in
-                small runs.
+              <p className="mt-8 max-w-xs text-sm leading-relaxed text-cream/80">
+                Contemporary pieces designed
+                <br />
+                for everyday living.
               </p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <ButtonLink to="/shop" variant="light">
+              <div className="mt-10 flex flex-wrap items-center gap-9">
+                <ButtonLink
+                  to="/shop"
+                  variant="light"
+                  className="border-cream bg-cream text-ink hover:bg-transparent hover:text-cream"
+                >
                   Shop the collection
                 </ButtonLink>
+                <Link
+                  to="/about"
+                  className="eyebrow border-b border-cream/60 pb-1.5 text-cream transition-colors hover:border-cream"
+                >
+                  Explore Livssentials
+                </Link>
               </div>
             </Reveal>
           </div>
         </div>
+
+        <div className="absolute bottom-8 left-5 hidden flex-col gap-3 md:flex md:left-10">
+          <span className="text-[10px] uppercase tracking-[0.28em] text-cream/70">
+            Scroll to discover
+          </span>
+          <span className="ml-px block h-14 w-px bg-cream/45" />
+        </div>
       </section>
+
 
       {/* Marquee statement */}
       <section className="border-b border-border bg-secondary/50 py-4">
