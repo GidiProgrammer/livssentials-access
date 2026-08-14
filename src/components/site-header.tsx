@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
+import logoAsset from "@/assets/logo.png.asset.json";
+
 
 const nav = [
   { to: "/shop", label: "Shop" },
