@@ -5,6 +5,8 @@ import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { categories, img, products } from "@/lib/products";
+import heroAsset from "@/assets/hero-essentials.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
