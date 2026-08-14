@@ -1,15 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
 import logoAsset from "@/assets/logo.png.asset.json";
-
+import logoCreamAsset from "@/assets/logo-cream.png.asset.json";
 
 const nav = [
   { to: "/shop", label: "Shop" },
   { to: "/collections", label: "Collections" },
-  { to: "/about", label: "Our Story" },
+  { to: "/about", label: "About" },
   { to: "/journal", label: "Journal" },
 ] as const;
 
@@ -18,6 +18,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const overlay = isHome && !scrolled;
 
   useEffect(() => setMenu(false), [pathname]);
 
@@ -30,64 +32,82 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-ink py-2.5 text-center text-[10px] uppercase tracking-[0.28em] text-cream/80">
-        Complimentary delivery in Accra on orders over GHC 500
-      </div>
+      {!isHome && (
+        <div className="bg-ink py-2.5 text-center text-[10px] uppercase tracking-[0.28em] text-cream/80">
+          Complimentary delivery in Accra on orders over GHC 500
+        </div>
+      )}
 
       <header
         className={cn(
-          "sticky top-0 z-40 border-b transition-colors duration-500",
-          scrolled
-            ? "border-border bg-background/92 backdrop-blur-md"
-            : "border-transparent bg-background",
+          "z-40 border-b transition-colors duration-500",
+          isHome ? "fixed inset-x-0 top-0" : "sticky top-0",
+          overlay
+            ? "border-transparent bg-transparent"
+            : scrolled
+              ? "border-border bg-background/92 backdrop-blur-md"
+              : "border-transparent bg-background",
         )}
       >
-        <div className="mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-4 md:px-10">
-          <nav className="hidden items-center gap-8 md:flex">
+        <div className="mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-5 md:px-10">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setMenu(true)}
+              aria-label="Open menu"
+              className={cn("md:hidden", overlay ? "text-cream" : "text-ink")}
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.25} />
+            </button>
+
+            <Link to="/" aria-label="Livssentials home">
+              <img
+                src={overlay ? logoCreamAsset.url : logoAsset.url}
+                alt="Livssentials.co — where fashion meets lifestyle"
+                className="h-6 w-auto sm:h-7"
+              />
+            </Link>
+          </div>
+
+          <nav className="hidden items-center gap-12 justify-self-center md:flex">
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="eyebrow text-muted-foreground transition-colors hover:text-ink"
-                activeProps={{ className: "eyebrow text-ink" }}
+                className={cn(
+                  "eyebrow transition-colors",
+                  overlay
+                    ? "text-cream/85 hover:text-cream"
+                    : "text-muted-foreground hover:text-ink",
+                )}
+                activeProps={{
+                  className: overlay ? "eyebrow text-cream" : "eyebrow text-ink",
+                }}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setMenu(true)}
-            aria-label="Open menu"
-            className="justify-self-start md:hidden"
+          <div
+            className={cn(
+              "flex items-center justify-end gap-6",
+              overlay ? "text-cream" : "text-ink",
+            )}
           >
-            <Menu className="h-5 w-5" strokeWidth={1.25} />
-          </button>
-
-          <Link to="/" className="justify-self-center" aria-label="Livssentials home">
-            <img
-              src={logoAsset.url}
-              alt="Livssentials.co — where fashion meets lifestyle"
-              className="h-7 w-auto sm:h-8"
-            />
-          </Link>
-
-
-          <div className="flex items-center justify-end gap-6">
-            <span className="hidden text-[10px] uppercase tracking-[0.22em] text-muted-foreground lg:inline">
-              GHC
-            </span>
+            <Link to="/shop" aria-label="Search the shop" className="hidden sm:block">
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.25} />
+            </Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="relative flex items-center gap-2 text-ink"
+              className="relative flex items-center gap-2"
               aria-label="Open bag"
             >
-              <ShoppingBag className="h-5 w-5" strokeWidth={1.25} />
-              <span className="text-[11px] tracking-[0.18em]">
-                ({count})
-              </span>
+              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.25} />
+              {count > 0 && (
+                <span className="text-[11px] tracking-[0.18em]">({count})</span>
+              )}
             </button>
           </div>
         </div>
