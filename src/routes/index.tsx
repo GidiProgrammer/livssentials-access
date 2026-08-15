@@ -5,7 +5,7 @@ import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { categories, img, products } from "@/lib/products";
-import heroAsset from "@/assets/hero-essentials.jpg.asset.json";
+import heroAsset from "@/assets/hero-wide.png.asset.json";
 
 
 export const Route = createFileRoute("/")({
@@ -38,11 +38,11 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-svh min-h-[620px] w-full overflow-hidden">
+      <section className="relative aspect-[3/2] min-h-[620px] max-h-svh w-full overflow-hidden bg-ink md:min-h-0">
         <img
           src={heroAsset.url}
           alt="Model wearing the Ilè shirt and wide-leg trousers in black against a terracotta wall"
-          className="h-full w-full object-cover object-[42%_0%] sm:object-[55%_0%] md:object-[64%_5%] lg:object-[62%_10%] xl:object-[60%_15%]"
+          className="h-full w-full object-cover object-[56%_center] sm:object-[54%_center] md:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/25 to-transparent" />
         <div className="absolute inset-0 flex items-center">
