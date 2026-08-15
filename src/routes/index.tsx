@@ -38,12 +38,13 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-svh min-h-[620px] w-full overflow-hidden">
+      <section className="relative h-[82svh] min-h-[540px] w-full overflow-hidden bg-ink">
         <img
           src={heroAsset.url}
           alt="Model wearing the Ilè shirt and wide-leg trousers in black against a terracotta wall"
           className="h-full w-full object-cover object-[42%_0%] sm:object-[55%_0%] md:object-[64%_5%] lg:object-[62%_10%] xl:object-[60%_15%]"
         />
+
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/25 to-transparent" />
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-[1500px] px-5 md:px-10">
