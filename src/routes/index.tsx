@@ -38,7 +38,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative aspect-[3/2] min-h-[620px] max-h-svh w-full overflow-hidden bg-ink md:min-h-0">
+      <section className="relative h-svh min-h-[620px] w-full overflow-hidden bg-ink">
         <img
           src={heroAsset.url}
           alt="Model wearing the Ilè shirt and wide-leg trousers in black against a terracotta wall"
