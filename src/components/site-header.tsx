@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
+import { SearchDialog } from "@/components/search-dialog";
 import logoAsset from "@/assets/logo.png.asset.json";
 import logoCreamAsset from "@/assets/logo-cream.png.asset.json";
 
@@ -17,6 +18,7 @@ export function SiteHeader() {
   const { count, setOpen } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [search, setSearch] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
   const overlay = isHome && !scrolled;
@@ -95,9 +97,14 @@ export function SiteHeader() {
               overlay ? "text-cream" : "text-ink",
             )}
           >
-            <Link to="/shop" aria-label="Search the shop" className="hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setSearch(true)}
+              aria-label="Search"
+              className="hidden sm:block"
+            >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.25} />
-            </Link>
+            </button>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -161,6 +168,8 @@ export function SiteHeader() {
           </p>
         </div>
       </div>
+
+      <SearchDialog open={search} onClose={() => setSearch(false)} />
     </>
   );
 }

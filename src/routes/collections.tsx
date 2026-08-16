@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
-import { categories, img, products } from "@/lib/products";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { categories, img } from "@/lib/products";
+import { productsQueryOptions } from "@/lib/catalog";
 import { ButtonLink } from "@/components/lvs-button";
 
 export const Route = createFileRoute("/collections")({
@@ -20,6 +22,7 @@ export const Route = createFileRoute("/collections")({
       },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQueryOptions()),
   component: CollectionsPage,
 });
 
@@ -41,6 +44,7 @@ const stories = [
 ];
 
 function CollectionsPage() {
+  const { data: products } = useSuspenseQuery(productsQueryOptions());
   return (
     <div className="pb-28 pt-14">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">

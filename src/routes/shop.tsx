@@ -3,7 +3,9 @@ import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
-import { products, type Category } from "@/lib/products";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { type Category } from "@/lib/products";
+import { productsQueryOptions } from "@/lib/catalog";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/shop")({
       },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQueryOptions()),
   component: ShopPage,
 });
 
@@ -29,6 +32,7 @@ const filters: ("All" | Category)[] = ["All", "Tops", "Trousers", "Essentials"];
 const sorts = ["Newest", "Price: Low to High", "Price: High to Low"] as const;
 
 function ShopPage() {
+  const { data: products } = useSuspenseQuery(productsQueryOptions());
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [sort, setSort] = useState<(typeof sorts)[number]>("Newest");
 
@@ -44,7 +48,7 @@ function ShopPage() {
     return filtered.sort(
       (a, b) => Number(!!b.newArrival) - Number(!!a.newArrival),
     );
-  }, [filter, sort]);
+  }, [filter, sort, products]);
 
   return (
     <div className="px-5 pb-28 pt-14 md:px-10">

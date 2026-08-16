@@ -6,11 +6,14 @@ import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
-import { formatPrice, getProduct, products } from "@/lib/products";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { formatPrice } from "@/lib/products";
+import { productsQueryOptions } from "@/lib/catalog";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
-    const product = getProduct(params.slug);
+  loader: async ({ params, context }) => {
+    const all = await context.queryClient.ensureQueryData(productsQueryOptions());
+    const product = all.find((p) => p.slug === params.slug);
     if (!product) throw notFound();
     return { product };
   },
@@ -50,7 +53,9 @@ function ProductNotFound() {
 }
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { data: products } = useSuspenseQuery(productsQueryOptions());
+  const product = products.find((p) => p.slug === slug)!;
   const { add } = useCart();
   const [colorIndex, setColorIndex] = useState(0);
   const [size, setSize] = useState<string | null>(null);

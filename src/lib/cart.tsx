@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { products, type Product } from "./products";
+import type { Product } from "./products";
 
 export type CartLine = {
   id: string;
@@ -133,5 +133,3 @@ export function useCart() {
   if (!ctx) throw new Error("useCart must be used within CartProvider");
   return ctx;
 }
-
-export const allProducts = products;

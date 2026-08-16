@@ -4,7 +4,9 @@ import { ButtonLink } from "@/components/lvs-button";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { categories, img, products } from "@/lib/products";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { categories, img } from "@/lib/products";
+import { productsQueryOptions } from "@/lib/catalog";
 import heroAsset from "@/assets/hero-wide.png.asset.json";
 
 
@@ -28,10 +30,12 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQueryOptions()),
   component: Home,
 });
 
 function Home() {
+  const { data: products } = useSuspenseQuery(productsQueryOptions());
   const featured = products.filter((p) => p.featured).slice(0, 3);
   const arrivals = products.filter((p) => p.newArrival);
 
