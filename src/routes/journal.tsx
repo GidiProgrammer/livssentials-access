@@ -1,7 +1,4 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { Reveal } from "@/components/reveal";
-import { formatPostDate, journalQueryOptions } from "@/lib/catalog";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/journal")({
   head: () => ({
@@ -20,9 +17,5 @@ export const Route = createFileRoute("/journal")({
       },
     ],
   }),
-  component: JournalLayout,
+  component: () => <Outlet />,
 });
-
-function JournalLayout() {
-  return <Outlet />;
-}
